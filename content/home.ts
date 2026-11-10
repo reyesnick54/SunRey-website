@@ -148,7 +148,7 @@ export const home: HomeContent = {
   dualEconomy: {
     eyebrow: 'ONE CHAIN · TWO ECONOMIES',
     heading: ['Two economies. One sovereign ledger.'],
-    lede: 'SunRey Coin represents the human economy. MoonRey Coin represents the autonomous productive economy. Both are native assets of SunRey Chain — not tokens issued on someone else’s base layer.',
+    lede: 'SunRey Coin represents the human economy. MoonRey Coin represents the autonomous productive economy. Both are native assets of SunRey Chain, issued and settled on the network itself.',
     sun: {
       label: 'SUNREY COIN',
       title: 'The human economic layer',
@@ -194,18 +194,18 @@ export const home: HomeContent = {
 
   stack: {
     eyebrow: 'THE ARCHITECTURE',
-    heading: ['An integrated system, not a collection of products.'],
+    heading: ['One integrated system.'],
     cards: [
       {
         size: 'wide',
         title: 'SunRey Chain',
-        copy: 'The sovereign economic base layer. Identity, permissions, provenance, policy state and settlement as native concepts — not as applications running on top of a payments chain.',
+        copy: 'The sovereign economic base layer. Identity, permissions, provenance, policy state and settlement are native protocol concepts, built into the chain itself.',
         href: '/blockchain',
       },
       {
         size: 'third',
         title: 'Financial Agents',
-        copy: 'AI that discovers and proposes. It never executes on its own authority.',
+        copy: 'AI that discovers, explains and prepares. You hold execution authority.',
         href: '/ai-agents',
       },
       {
@@ -238,7 +238,7 @@ export const home: HomeContent = {
   growMyMoney: {
     eyebrow: 'THE CONSUMER PROMISE',
     heading: ['Put your money and your', 'information to work for you.'],
-    lede: 'Not "monetize your data." The promise is simpler and it points the other way: your money and your permissioned information should be working on your behalf, continuously, inside limits you set.',
+    lede: 'Your money and your permissioned information should be working on your behalf, continuously, inside limits you set. That is the promise, and it points the opposite way from data extraction.',
     body: [
       'Grow My Money is the primary objective of the SunRey Financial Agents: continuously determine the best permissible next action for your next dollar — consistent with your goals, your risk tolerance, your liquidity needs, legal permissions and the constraints you define.',
       'The agent is designed to observe, explain, recommend and prepare. Whether it may execute, and within what limits, is a decision you make and can revoke.',
@@ -279,8 +279,8 @@ export const home: HomeContent = {
     eyebrow: 'SUNREY COIN',
     heading: ['The Currency of You.'],
     body: [
-      'Not a claim on you. Not ownership of your data. Not a score of your worth.',
-      'SunRey Coin is the economic coordination asset for the human layer of the network — a way to settle, reward and coordinate the participation people authorize. What creates value is the activity: the verified contribution, the permitted computation, the authorized research, the network utility. Never the person, and never their raw information.',
+      'A way to settle, reward and coordinate the participation people authorize.',
+      'SunRey Coin is the economic coordination asset for the human layer of the network. What creates value is the activity: the verified contribution, the permitted computation, the authorized research, the network utility. The coin settles that activity — it carries no claim on a person, on their data, or on their worth.',
     ],
     link: { label: 'Read the design principles →', href: '/sunrey-coin' },
   },

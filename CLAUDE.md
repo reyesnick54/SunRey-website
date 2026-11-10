@@ -3,7 +3,11 @@
 **Repository:** `sunrey-website`
 **Deploys to:** `sunrey.xyz` / `www.sunrey.xyz`
 **Owner:** Nick — SunRey Technologies
-**Spec version:** 3.4 · September 2026
+**Spec version:** 3.5 · November 2026
+**Changes since 3.4:** the copy is rewritten out of the defensive register. §0.3
+overrides every headline, section title and line in §7–§11 that stated the product
+as a denial. Six denials survive, named there; everything else now states the
+capability and bounds it afterwards.
 **Changes since 3.3:** the light field is lifted so it actually reads on a screen —
 hairlines 0.03/0.04 → 0.06/0.07 and the sun 0.20 → 0.26 (§5.1, §5.5); the gate's own
 hairline matches. The mobile menu panel is portalled to `<body>` (§6.2) because the
@@ -97,6 +101,80 @@ conflict with it.** The following no longer exist and must not be rebuilt:
 **Deleting, not rewording, was the correct move.** Replacing "Testnet" with a
 present-tense description of a live network would have been a false claim and a
 §2.2 violation. Silence is permitted here; a contrary claim is not (§0, rule 3).
+
+---
+
+## 0.3 OVERRIDE — STATE THE CAPABILITY, THEN BOUND IT  *(v3.5, owner instruction)*
+
+The owner read the finished site and objected, correctly, to how much of it is
+written as denial. He was right: ten of the H1/H2s were negations, six sections
+were nothing but denial lists, and two pages — SunRey Coin and Access — opened by
+telling the reader what they were *not* looking at. Across the authored copy there
+were 149 instances of *not / never / cannot / neither*; there are now 58.
+
+**The rule, which overrides any §7–§11 line that conflicts with it: state the
+capability, then bound it.** Never deny, then explain. The same information in the
+opposite order reads completely differently to an investor.
+
+Three causes produced the original register, and only one was a real constraint:
+the source documents forbid certain positive claims; the architecture's
+differentiator genuinely *is* a constraint; and — this one is on the build — the
+claims checker's `ALLOWED` list exempts denial constructions, so writing
+defensively was the path of least resistance through our own build gate. Do not
+let the checker shape the prose again.
+
+**What changed** (all in `content/`, plus two components):
+
+| Was | Is |
+|---|---|
+| `AI is an analyst, not a sovereign.` | `AI finds the move. You authorize it.` |
+| `A proposal is not a permission.` | `Every proposal earns its permission.` |
+| `Not a currency. / A right to use.` | `A governed right / to real capacity.` |
+| `FIRST, WHAT IT IS NOT` → `A coin cannot own a person.` | `WHAT THE COIN REPRESENTS` → `The coin settles activity.` |
+| `Knowing that data exists is not permission to use it.` | `Truth and permission are enforced separately.` |
+| `What the chain sees. What it never sees.` | `Commitments on-chain. Records in the Vault.` |
+| `What this architecture does not promise.` | `WHAT WE CAN PROMISE` → `Stated precisely.` |
+| `Three states that never merge.` | `Three states, independently accounted.` |
+| `Detection is designed in, not bolted on.` | `Detection sits inside the engine.` |
+| `Verifiable rights, not implied ownership…` | `Verifiable rights, verifiable on-chain.` |
+| `Architectural ancestry, not mission inheritance.` | `Architectural ancestry.` |
+| `An integrated system, not a collection of products.` | `One integrated system.` |
+| §8.7 trailing label `cannot mint` | `evidence` |
+| §8.4 row label `Cannot do` | `Outside its authority` |
+| §11.1 `WHAT AGENTS MAY NOT DO` | `THE BOUNDARY` → `Where agent authority stops.` |
+| §7.5 lede opening `Not "monetize your data."` | the positive promise, first |
+
+That last one mattered most: §2.4 quotes the strategy report instructing us to lead
+with the positive promise, and the site had rendered that instruction *as a
+denial*. The `Not "monetize your data."` exemption in `scripts/claims.ts` is now
+unused — leave it in the list, it costs nothing and counsel may reinstate the line.
+
+**The Vault's "Limits" section was the worst offender and is now reversed.** What
+sat under *"What this architecture does not promise"* were immutability guarantees
+— revocation applies forward, finalized history stays intact, completed
+computations stand. Those are what an auditor wants to hear. They are stated as
+guarantees now.
+
+**Six denials survive and must not be "improved".** Each is required by §2.2 or by
+a source document, and each is load-bearing:
+
+1. `Not backed by people.` and `not collateralized by individuals, by their data` (§9.2)
+2. `No passive yield, guaranteed appreciation or company-profit participation` (§9.5)
+3. The ticker notice — `should not be inferred from prior names` (§9.6)
+4. `SunRey is not a bank and holds no … licenses` (§2.3, `/legal`)
+5. §8.4's closing callout — `Neither represents guaranteed asset value … evidence cannot mint`
+6. Each paper's own `Does not establish:` line, at the foot of its article (§11.9)
+
+**One deliberate keep.** The §7.6 manifesto band — *"Information is not money.
+Valuation is not monetary policy. And intelligence … is not sovereign authority."*
+— stays exactly as written. Negation is the correct rhetorical form for a statement
+of boundaries, it is the best-written block on the site, and converting it would
+cost the meaning. Judgement, not an oversight.
+
+**One deliberate removal.** The `Does not establish:` line is gone from the ten
+white-paper index cards. Ten of them stacked in one scroll was a wall of negation;
+at the foot of each article, in full, it still does real work and still carries the
+publication boundary. `PaperCard.tsx`.
 
 ---
 

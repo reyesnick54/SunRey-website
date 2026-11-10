@@ -87,14 +87,14 @@ export type AiAgentsContent = {
 
 export const aiAgents: AiAgentsContent = {
   meta: {
-    title: 'SunRey Financial Agents — AI That Proposes, Never Executes',
+    title: 'SunRey Financial Agents — AI That Proposes, You Authorize',
     description:
-      'The AI systems designed to observe, explain, recommend and prepare financial actions within limits the person sets. They propose; they do not hold execution authority.',
+      'The AI systems designed to observe, explain, recommend and prepare financial actions within limits the person sets. They propose; the person holds execution authority.',
   },
 
   hero: {
     eyebrow: 'SUNREY FINANCIAL AGENTS',
-    heading: ['AI is an analyst,', 'not a sovereign.'],
+    heading: ['AI finds the move.', 'You authorize it.'],
     lede: "SunRey's agents are designed to discover opportunities, explain them and prepare them. What they may execute — and within what limits — is a decision you make, bound in infrastructure rather than in a prompt.",
     rail: ['OBSERVE', 'EXPLAIN', 'RECOMMEND', 'PREPARE', 'EXECUTE'] as Rail,
   },
@@ -140,15 +140,15 @@ export const aiAgents: AiAgentsContent = {
       },
     ],
     below:
-      'Autonomy is graduated, never binary. Every automated action is explainable, and reversible wherever the underlying financial rail permits reversal.',
+      'Autonomy is graduated, one level at a time. Every automated action is explainable, and reversible wherever the underlying financial rail permits reversal.',
   },
 
   authorityModel: {
     eyebrow: 'THE AUTHORITY MODEL',
-    heading: ['A proposal is not a permission.'],
+    heading: ['Every proposal earns its permission.'],
     body: [
-      'AI models discover and propose actions. They cannot directly execute consequential financial state changes. Candidate opportunities are designed to become structured Action Intents, which pass through deterministic permission, risk, compliance and execution-authority layers before any controlled settlement occurs.',
-      'Agent capabilities are enforced in infrastructure by design, never inferred from a prompt — allowed actions, forbidden actions, account classes, limits, expiry, jurisdiction and revocation state.',
+      'AI models discover and propose actions, and the deterministic layers decide what happens next. Candidate opportunities are designed to become structured Action Intents, which pass through deterministic permission, risk, compliance and execution-authority layers before any controlled settlement occurs.',
+      'Agent capabilities are enforced in infrastructure by design — allowed actions, forbidden actions, account classes, limits, expiry, jurisdiction and revocation state.',
     ],
     diagram: {
       stages: ['PROPOSAL', 'PERMISSION', 'RISK', 'EXECUTION AUTHORITY', 'SETTLEMENT'],
@@ -158,8 +158,8 @@ export const aiAgents: AiAgentsContent = {
   },
 
   cannotDo: {
-    eyebrow: 'WHAT AGENTS MAY NOT DO',
-    heading: ['What agents may not do.'],
+    eyebrow: 'THE BOUNDARY',
+    heading: ['Where agent authority stops.'],
     items: [
       'Silently merge high-impact identities',
       'Fabricate evidence',
@@ -168,9 +168,9 @@ export const aiAgents: AiAgentsContent = {
       'Authorize issuance',
       'Elevate their own permissions',
     ],
-    trailingLabel: 'not permitted',
+    trailingLabel: 'out of reach',
     closing:
-      'Agent mandates are scoped, revocable and purpose-bound. The deterministic risk engine outranks every return-seeking agent in the system; if risk fails, the action does not occur.',
+      'Agent mandates are scoped, revocable and purpose-bound. The deterministic risk engine outranks every return-seeking agent in the system; the action proceeds only once risk clears it.',
   },
 
   namedSystems: {

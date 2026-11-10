@@ -68,7 +68,7 @@ export const exchange: ExchangeContent = {
   meta: {
     title: 'SunRey Exchange — Eligibility Before the Match',
     description:
-      'SunRey Exchange is designed to establish rights, policy and jurisdiction before an order is allowed to rest — because what trades here is not only assets.',
+      'SunRey Exchange is designed to establish rights, policy and jurisdiction before an order is allowed to rest — because what trades here goes beyond assets.',
   },
 
   hero: {
@@ -80,10 +80,10 @@ export const exchange: ExchangeContent = {
 
   difference: {
     eyebrow: 'THE DIFFERENCE',
-    heading: ['The check belongs before the book, not after it.'],
+    heading: ['The check belongs before the book.'],
     body: [
       'On a conventional venue, compliance is something that happens around the matching engine — screening at onboarding, surveillance after the fact, reconciliation at the end of the day. That works when every instrument is the same kind of thing and every participant is eligible for all of it.',
-      'It stops working when the order book holds information rights that expire, compute that is jurisdiction-bound, and productive capacity that only some participants may hold. SunRey Exchange is designed so that rights, consent state, purpose and jurisdiction are evaluated before an order can rest — an ineligible order never reaches the book.',
+      'It stops working when the order book holds information rights that expire, compute that is jurisdiction-bound, and productive capacity that only some participants may hold. SunRey Exchange is designed so that rights, consent state, purpose and jurisdiction are evaluated before an order can rest — only an eligible order reaches the book.',
     ],
     callout:
       'Exchange functionality is designed to remain disabled by default until the required regulated structure exists in a given jurisdiction.',
@@ -99,7 +99,7 @@ export const exchange: ExchangeContent = {
       },
       {
         title: 'Information rights',
-        copy: 'Time-limited access rights, research participation contracts and permitted training authorizations — the right to compute, never a copy of the record.',
+        copy: 'Time-limited access rights, research participation contracts and permitted training authorizations — the right to compute, rather than a copy of the record.',
       },
       {
         title: 'Intelligence & compute',
@@ -123,7 +123,7 @@ export const exchange: ExchangeContent = {
       },
       {
         label: 'Custody adapter',
-        value: 'Segregated participant balances, never commingled with corporate assets.',
+        value: 'Participant balances held separately from corporate assets, at every point in the stack.',
       },
       {
         label: 'Fiat gateway',
@@ -143,7 +143,7 @@ export const exchange: ExchangeContent = {
       },
       {
         label: 'Market surveillance',
-        value: 'Pattern detection with human review, never opaque automated enforcement.',
+        value: 'Pattern detection surfaced to a human reviewer with its supporting evidence.',
       },
       {
         label: 'Reconciliation',
@@ -154,7 +154,7 @@ export const exchange: ExchangeContent = {
 
   surveillance: {
     eyebrow: 'SURVEILLANCE',
-    heading: ['Detection is designed in, not bolted on.'],
+    heading: ['Detection sits inside the engine.'],
     items: [
       'Wash trading',
       'Spoofing',
@@ -166,7 +166,7 @@ export const exchange: ExchangeContent = {
     ],
     trailingLabel: 'detection interface',
     closing:
-      'AI assists the investigation. It does not close it. Detection surfaces a case to a human reviewer with the evidence that raised it; no irreversible enforcement decision is designed to rest on an opaque model output alone.',
+      'AI assists the investigation; a person closes it. Detection surfaces a case to a human reviewer with the evidence that raised it, and every enforcement decision rests on that review.',
   },
 
   listingDiscipline: {
@@ -176,7 +176,7 @@ export const exchange: ExchangeContent = {
       'No exchange capability activates until the corresponding regulated structure exists in that jurisdiction.',
       'Participant assets and corporate assets are separately accounted at every point in the stack.',
       'An asset’s classification is per-jurisdiction, and features enable or disable from that classification rather than from a global switch.',
-      'Information rights carry their consent and expiry state into the market; an expired right cannot be matched.',
+      'Information rights carry their consent and expiry state into the market; a right must still be in force to match.',
       'Every order, fill, amendment and rejection is designed to be reconstructable — what happened, under which policy version, and why it was permitted.',
     ],
   },

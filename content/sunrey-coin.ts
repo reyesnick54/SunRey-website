@@ -60,13 +60,13 @@ export const sunreyCoin: SunReyCoinContent = {
   meta: {
     title: 'SunRey Coin — The Human Economic Layer',
     description:
-      'The economic coordination asset for the human layer of the network. A native asset of SunRey Chain, not a token on a third-party base layer.',
+      'The economic coordination asset for the human layer of the network. A native asset of SunRey Chain, issued by the protocol itself.',
   },
 
   hero: {
     eyebrow: 'SUNREY COIN',
     heading: ['The Currency', 'of You.'],
-    lede: 'The economic coordination asset for the human layer of the network. Its value comes from what people authorize — not from what can be extracted from them.',
+    lede: 'The economic coordination asset for the human layer of the network. Its value comes from what people choose to authorize.',
     rail: ['PARTICIPATION', 'CONTRIBUTION', 'SETTLEMENT', 'COORDINATION'] as Rail,
   },
 
@@ -78,20 +78,20 @@ export const sunreyCoin: SunReyCoinContent = {
   },
 
   whatItIsNot: {
-    eyebrow: 'FIRST, WHAT IT IS NOT',
-    heading: ['A coin cannot own a person.'],
+    eyebrow: 'WHAT THE COIN REPRESENTS',
+    heading: ['The coin settles activity.'],
     items: [
       {
-        title: 'Not backed by people.',
-        copy: 'SunRey Coin is not collateralized by individuals, by their data, or by any claim on their future participation.',
+        title: 'Backed by network activity.',
+        copy: 'Value comes from what the network does: verified contribution, permitted computation, settlement and coordination. Not backed by people. SunRey Coin is not collateralized by individuals, by their data, or by any claim on their future participation.',
       },
       {
-        title: "Not ownership of anyone's information.",
-        copy: "The network tokenizes rights around information — permissions, provenance, verified attributes, computational access, derived insights and economic rights. It does not tokenize a person or place a person's raw history on-chain.",
+        title: 'Rights around information, held as tokens.',
+        copy: 'The network tokenizes rights — permissions, provenance, verified attributes, computational access, derived insights and economic rights. A person stays a person, and their raw history stays off-chain.',
       },
       {
-        title: 'Not a score of human worth.',
-        copy: 'The human economy is designed to evaluate defined contributions, not to assign an intrinsic value to a person. Age, health, genetics, psychology, location and social relationships are not economic contributions merely because data about them exists.',
+        title: 'A measure of contribution.',
+        copy: 'The human economy is designed to evaluate defined contributions — what someone authorized, provided or performed. Age, health, genetics, psychology, location and social relationships sit outside that measure, whatever data exists about them.',
       },
     ],
   },
@@ -99,7 +99,7 @@ export const sunreyCoin: SunReyCoinContent = {
   economicEngine: {
     eyebrow: 'THE ECONOMIC ENGINE',
     heading: ['Useful network activity.'],
-    lede: 'The intended value driver is useful activity on the network — not a narrative about what the coin represents.',
+    lede: 'The intended value driver is useful activity on the network.',
     items: [
       {
         title: 'Network utility',
@@ -153,7 +153,7 @@ export const sunreyCoin: SunReyCoinContent = {
       'No passive yield, guaranteed appreciation or company-profit participation is offered or implied.',
       'Supply, emissions, treasury controls, unlocks, governance and market-making will be defined transparently before any public distribution.',
       'Token classification analysis will be run in every target jurisdiction before offering, listing or rewarding the asset.',
-      'SunRey Coin is valued separately from SunRey corporate equity. A token market capitalization is never used as a substitute for enterprise value.',
+      'SunRey Coin is valued separately from SunRey corporate equity, and enterprise value is measured on its own terms.',
       'Sensitive raw human information stays off-chain. Only hashes, proof identifiers, consent references, settlement events and provenance identifiers are committed.',
     ],
   },

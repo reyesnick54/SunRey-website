@@ -64,11 +64,11 @@ export const whitePapers: WhitePapersContent = {
   },
 
   notice:
-    'These are conceptual architecture papers. They describe intended design, not shipped capability: regulated functions remain subject to jurisdiction-specific legal basis, provider coverage, security review and production authorization. Nothing here is legal, regulatory, securities, tax or investment advice, a token offering, or an offer of any security or digital asset.',
+    'These are conceptual architecture papers. They describe intended design: regulated functions remain subject to jurisdiction-specific legal basis, provider coverage, security review and production authorization. Nothing here is legal, regulatory, securities, tax or investment advice, a token offering, or an offer of any security or digital asset.',
 
   closing: {
-    heading: 'Architectural ancestry, not mission inheritance.',
-    body: 'Parts of this architecture draw deliberately on prior work in federated information systems — schema mediation, link discovery, provenance, policy-aware access and immutable audit. The engineering is worth inheriting. The objective is inverted: rights, purpose limitation, minimization and accountability are architectural properties here, not governance added afterward.',
+    heading: 'Architectural ancestry.',
+    body: 'Parts of this architecture draw deliberately on prior work in federated information systems — schema mediation, link discovery, provenance, policy-aware access and immutable audit. The engineering is worth inheriting. The objective is inverted: rights, purpose limitation, minimization and accountability are architectural properties here, built in from the start.',
   },
 
   article: {

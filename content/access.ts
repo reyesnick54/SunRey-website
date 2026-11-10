@@ -80,12 +80,12 @@ export const access: AccessContent = {
   meta: {
     title: 'SunRey Access — Governed Rights to Real Productive Capacity',
     description:
-      'A governed, non-cash right to use real productive capacity, bounded by verified allocatable capacity and reserved funding. Not a currency and not a redemption promise.',
+      'A governed, non-cash right to use real productive capacity, bounded by verified allocatable capacity and reserved funding.',
   },
 
   hero: {
     eyebrow: 'SUNREY ACCESS',
-    heading: ['Not a currency.', 'A right to use.'],
+    heading: ['A governed right', 'to real capacity.'],
     lede: 'Access is a governed, non-cash right to use real productive capacity — mobility, lodging, compute, energy, transit, experiences — bounded by verified allocatable capacity and reserved funding.',
     rail: [
       'MOBILITY',
@@ -101,26 +101,26 @@ export const access: AccessContent = {
     eyebrow: 'THE DEFINITION',
     heading: ['The definition.'],
     callout:
-      'Access is not a third currency and is not a fixed redemption promise. It is a governed, non-cash right to use real productive capacity. Participation in the network can influence allocation, while the system remains bounded by actual category capacity and available funding.',
+      'Access is a governed, non-cash right to use real productive capacity — a use right, distinct from a currency and from a fixed redemption promise. Participation in the network can influence allocation, while the system remains bounded by actual category capacity and available funding.',
     denials: [
       {
-        title: 'Not a currency.',
-        copy: 'Access entitlements do not trade and are not money.',
+        title: 'A use right.',
+        copy: 'An entitlement is a right to use capacity. It stays with the holder rather than trading as money.',
       },
       {
-        title: 'Not a promise.',
-        copy: 'Access cannot create an unfunded promise of goods or services.',
+        title: 'Funded before it is issued.',
+        copy: 'Every entitlement is matched to reserved funding at the moment it is granted.',
       },
       {
-        title: 'Not unlimited.',
-        copy: 'Total entitlements never exceed verified allocatable capacity.',
+        title: 'Bounded by real capacity.',
+        copy: 'Total entitlements stay within the verified allocatable capacity in that category.',
       },
     ],
   },
 
   separateStates: {
     eyebrow: 'THE SEPARATION',
-    heading: ['Three states that never merge.'],
+    heading: ['Three states, independently accounted.'],
     items: [
       {
         n: '01',
@@ -139,7 +139,7 @@ export const access: AccessContent = {
       },
     ],
     below:
-      'Keeping these three apart is what prevents Access from becoming an unfunded promise, a shadow currency, or a claim the network cannot honor.',
+      'Holding these three apart is what keeps every entitlement funded, bounded and honourable by the network that issued it.',
   },
 
   allocation: {
@@ -147,7 +147,7 @@ export const access: AccessContent = {
     heading: ['Time-weighted, capacity-bounded.'],
     body: [
       'Allocation uses time-weighted average balance rather than snapshot balances, so participation is measured by duration rather than by timing a moment. Diminishing-return transforms and configurable dual-economy weighting shape the curve.',
-      'Above all, allocation is bounded: the total set of entitlements issued never exceeds the verified allocatable capacity in that category. If the capacity is not there, the entitlement is not issued.',
+      'Above all, allocation is bounded: the total set of entitlements issued stays within the verified allocatable capacity in that category. Verified capacity is what makes an entitlement available.',
     ],
   },
 
@@ -167,7 +167,7 @@ export const access: AccessContent = {
       'Three-way reconciliation',
     ],
     below:
-      'Providers settle in fiat and need not natively understand SunRey or MoonRey. A capability-driven provider abstraction, and where appropriate a restricted payment instrument bounded by amount, merchant category, geography, expiration and single-use constraints, sits between the network and the merchant.',
+      'Providers settle in fiat, on the rails they already use. A capability-driven provider abstraction, and where appropriate a restricted payment instrument bounded by amount, merchant category, geography, expiration and single-use constraints, sits between the network and the merchant.',
   },
 
   categories: {

@@ -112,7 +112,7 @@ export const moonreyCoin: MoonReyCoinContent = {
     ],
     body: [
       'MoonRey Coin is the native asset for the autonomous productive economy. Its central object is productive capacity: the measurable ability of autonomous systems to provide economically useful goods and services.',
-      'Energy. Compute. Food. Housing. Transport. Manufacturing. Resource output. Autonomous services. These are not abstractions in a machine economy — they are the supply side of every human demand expressed on the SunRey layer.',
+      'Energy. Compute. Food. Housing. Transport. Manufacturing. Resource output. Autonomous services. In a machine economy these are concrete quantities — the supply side of every human demand expressed on the SunRey layer.',
     ],
   },
 
@@ -182,9 +182,9 @@ export const moonreyCoin: MoonReyCoinContent = {
 
   tokenization: {
     eyebrow: 'TOKENIZATION MODEL',
-    heading: ['Verifiable rights, not implied ownership of the physical world.'],
+    heading: ['Verifiable rights, verifiable on-chain.'],
     body: [
-      'The strongest architecture tokenizes verifiable economic rights, state and activity — not a claim that one coin literally contains all underlying people, resources or physical assets.',
+      'The strongest architecture tokenizes verifiable economic rights, state and activity — the claims a network can actually prove, rather than a claim to contain the physical world itself.',
       'A design question the architecture keeps open and deliberate: which economic objects are merely measured by the network, and which are represented as enforceable tokenized rights. Those are different commitments with different legal consequences, and conflating them is how resource-backed tokens fail.',
     ],
   },

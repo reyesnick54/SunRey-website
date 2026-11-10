@@ -129,16 +129,16 @@ export const blockchain: BlockchainContent = {
   hero: {
     eyebrow: 'SUNREY CHAIN',
     heading: ['The sovereign', 'economic base layer.'],
-    lede: 'One chain beneath two economies. Identity, permissions, provenance, rights and policy are native concepts — not applications bolted onto a payments network.',
+    lede: 'One chain beneath two economies. Identity, permissions, provenance, rights and policy are native concepts, built into the protocol itself.',
     rail: ['IDENTITY', 'RIGHTS', 'PROVENANCE', 'POLICY', 'SETTLEMENT'] as Rail,
   },
 
   whySovereign: {
     eyebrow: 'THE DECISION',
-    heading: ['Sovereignty over the protocol, not over every primitive.'],
+    heading: ['Sovereignty where it counts.'],
     body: [
-      'SunRey Coin and MoonRey Coin are native assets of SunRey Chain. They are not tokens issued on Ethereum or on any other third-party base layer. The reason is not ideological. A network whose core logic is identity, consent, provenance, policy state and jurisdictional control cannot rent that logic from a chain that treats all of it as application data.',
-      'That sovereignty is deliberately bounded. Owning the protocol does not require reinventing every cryptographic primitive. SunRey Chain is designed around a mature, production-grade consensus engine and proven interoperability components, replacing commodity layers only where there is a genuine technical reason to do so. The distinctive work is the economic state machine and the authority model — not consensus mathematics.',
+      'SunRey Coin and MoonRey Coin are native assets of SunRey Chain, issued by the protocol itself rather than on a third-party base layer. The reason is practical. A network whose core logic is identity, consent, provenance, policy state and jurisdictional control cannot rent that logic from a chain that treats all of it as application data.',
+      'That sovereignty is deliberately bounded. Owning the protocol leaves the cryptographic primitives where they are. SunRey Chain is designed around a mature, production-grade consensus engine and proven interoperability components, replacing commodity layers only where there is a genuine technical reason to do so. The distinctive work is the economic state machine and the authority model.',
     ],
     callout:
       'External blockchains may eventually interoperate with SunRey. They remain external networks. SunRey Chain is the system of record for native SunRey and MoonRey economic activity.',
@@ -189,7 +189,7 @@ export const blockchain: BlockchainContent = {
     lede: 'Most chains measure themselves — blocks, fees, throughput. SunRey Chain is designed to measure the two economies it settles: what human participation is contributing, and what productive capacity actually exists.',
     human: {
       label: 'HUMAN INFORMATION INDEX',
-      heading: ['What participation is worth,', 'never what a person is worth.'],
+      heading: ['What participation', 'is worth.'],
       body: 'The human-side index is designed to read the demand and clearing conditions of the information layer — which categories of authorized participation are being requested, by how many buyers, against how many eligible contributors, and at what historical compensation.',
       rows: [
         {
@@ -293,9 +293,9 @@ export const blockchain: BlockchainContent = {
       'An exchange',
       'An operational database',
     ],
-    trailingLabel: 'cannot mint',
+    trailingLabel: 'evidence',
     closing:
-      'These systems create evidence, calculations and proposals. Only the canonical protocol path can finalize a supply-changing transition, and only after the applicable governance and consensus requirements are satisfied.',
+      'Everything on this list produces evidence, calculations and proposals. Only the canonical protocol path finalizes a supply-changing transition, and only once the applicable governance and consensus requirements are satisfied.',
   },
 
 };

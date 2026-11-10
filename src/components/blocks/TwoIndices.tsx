@@ -21,7 +21,7 @@ const ACCENT = {
 } as const;
 
 function Panel({ panel, accent }: { panel: IndexPanel; accent: 'human' | 'production' }) {
-  const rows = [...panel.rows, { label: 'Cannot do', value: panel.cannotDo }];
+  const rows = [...panel.rows, { label: 'Outside its authority', value: panel.cannotDo }];
 
   return (
     <div className="flex flex-1 flex-col gap-6">

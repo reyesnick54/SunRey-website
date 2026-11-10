@@ -13,7 +13,7 @@ import type { PaperMeta } from '@content/papers';
  * or a figure count (§11.4 is explicit that neither belongs on the card).
  */
 export function PaperCard({ paper }: { paper: PaperMeta }) {
-  const { eyebrowPrefix, sectionsSuffix, minReadSuffix, notEstablishedPrefix } =
+  const { eyebrowPrefix, sectionsSuffix, minReadSuffix } =
     whitePapers.article;
 
   return (
@@ -40,10 +40,6 @@ export function PaperCard({ paper }: { paper: PaperMeta }) {
           </div>
 
           <p className="max-w-[var(--measure-body)] text-body text-muted">{paper.abstract}</p>
-
-          <p className="max-w-[var(--measure-body)] text-micro text-faint italic">
-            {notEstablishedPrefix} {paper.notEstablished}
-          </p>
 
           <p className="text-micro text-faint">
             {paper.sections} {sectionsSuffix} &middot; ~{paper.minutes} {minReadSuffix}
