@@ -82,6 +82,27 @@ When it exceeds 10 requests per 1 minute per IP
 The Function is the lock. This is what stops someone trying ten thousand keys
 against a short passphrase. Do not skip it.
 
+Add a second rule the same way for the register-interest form, so nobody can
+flood the sign-up list:
+
+```
+If   URI Path equals /__interest   AND   Request Method equals POST
+Then Block for 10 minutes
+When it exceeds 5 requests per 1 minute per IP
+```
+
+### 4b. Bind the sign-up database
+
+Registrations from the entry page are stored in the D1 database
+`sunrey-interest` (table `registrations`). Bind it to the Pages project:
+Settings → Bindings → Add → D1 database → Variable name `INTEREST_DB`,
+database `sunrey-interest`, for Production and Preview. Then redeploy (Deployments →
+latest → Retry deployment). Until it is bound, the form politely tells visitors
+to try again shortly and stores nothing.
+
+To read the list: Workers & Pages → D1 → `sunrey-interest` → Console →
+`SELECT first_name, email, country, created_at FROM registrations ORDER BY created_at DESC;`
+
 ### 5. Custom domains
 
 Add `sunrey.xyz` and `www.sunrey.xyz` in the Pages project. DNS and SSL are
@@ -90,7 +111,8 @@ already at Cloudflare, so this is two clicks and a propagation wait.
 ### 6. Verify the gate from outside
 
 ```bash
-curl -s -o /dev/null -w '%{http_code}\n' https://sunrey.xyz/            # 401
+curl -s -o /dev/null -w '%{http_code}\n' https://sunrey.xyz/            # 200 — the public entry page
+curl -s -o /dev/null -w '%{http_code}\n' https://sunrey.xyz/vault       # 401
 curl -s https://sunrey.xyz/vault | grep -c 'Purpose Firewall'          # 0
 ```
 

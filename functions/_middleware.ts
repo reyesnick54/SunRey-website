@@ -16,13 +16,33 @@
  * Rotating GATE_PASSWORD takes effect on the next request with no rebuild.
  * Rotating GATE_SECRET additionally invalidates every existing session, which
  * is how you evict everyone at once.
+ *
+ * v3.7 — the gate screen is now the public entry page (landing/landing.html):
+ * a short description of SunRey, a register-interest form, and the access-code
+ * form. It still embeds no site content. Three things pass unauthenticated:
+ *
+ *   POST /__gate       the access code
+ *   POST /__interest   a register-interest submission, stored in D1
+ *   GET  PUBLIC_FILES  the entry page's own fonts, emblem and share image
  */
 
+import { LANDING_TEMPLATE } from './landing';
 import { WORDMARK_SVG } from './wordmark';
+
+/** The subset of Cloudflare's D1 binding this Function uses. */
+interface D1Like {
+  prepare(sql: string): { bind(...values: unknown[]): { run(): Promise<unknown> } };
+}
 
 interface Env {
   GATE_PASSWORD: string;
   GATE_SECRET: string;
+  /**
+   * D1 database `sunrey-interest`, bound in the Pages dashboard under
+   * Settings → Bindings as INTEREST_DB. Optional at the type level so a missing
+   * binding produces a polite "try again shortly", never a crash.
+   */
+  INTEREST_DB?: D1Like;
 }
 
 /**
@@ -142,205 +162,68 @@ async function sessionCookie(secret: string): Promise<string> {
 }
 
 /* ---------------------------------------------------------------------------
-   The gate screen — CLAUDE.md §11.8.
+   The entry page — CLAUDE.md §11.8 (v3.7).
 
-   One self-contained document. It inlines its own CSS, embeds no site content,
-   and links to no asset that the Function would have to let through
-   unauthenticated. The wordmark and the sun mark are inline SVG for exactly
-   that reason: /wordmark.svg is behind the gate like everything else.
+   landing/landing.html, inlined into functions/landing.ts by
+   scripts/inline-landing.mjs. Its {{TOKENS}} are filled here, every value
+   HTML-escaped. It links only to the PUBLIC_FILES below, never to site content.
    --------------------------------------------------------------------------- */
 
-/**
- * The starburst — CLAUDE.md §11.8.
- *
- * A burst, not a wheel of spokes. Each ray is a tapered triangle drawn pointing
- * up and then rotated into place, so the tip-to-base gradient follows the ray
- * instead of running across the whole figure. Lengths cycle on four tiers, which
- * is what gives the burst its irregular, radiant read rather than the even
- * clock-face a single length produces.
- *
- * Three layers stack into the light: a wide bloom, a tight bright core halo, and
- * the rays between them. The core is warm white rather than pure white (§5.1).
- */
-function sunMark(): string {
-  const RAYS = 64;
-  const rays: string[] = [];
+/** The only static files served without a session: the entry page's own. */
+const PUBLIC_FILES = new Set([
+  '/og.png',
+  '/landing/emblem.png',
+  '/fonts/jost-latin-variable.woff2',
+  '/fonts/inter-latin-variable.woff2',
+  '/fonts/jetbrains-mono-latin-variable.woff2',
+]);
 
-  for (let i = 0; i < RAYS; i += 1) {
-    const angle = (i / RAYS) * 360;
+const PRIVACY_EMAIL = 'nick@sunrey.xyz';
+const CONSENT_TEXT = 'I agree to receive emails about SunRey. I can unsubscribe at any time.';
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-    // Four tiers of length. The longest sit on the 16ths, so the burst reads as
-    // a few dominant shafts over a dense field of shorter ones.
-    let len: number;
-    if (i % 16 === 0) len = 288;
-    else if (i % 8 === 0) len = 232;
-    else if (i % 4 === 0) len = 176;
-    else if (i % 2 === 0) len = 126;
-    else len = 88;
-
-    const half = len > 240 ? 5.2 : len > 170 ? 3.8 : len > 110 ? 2.8 : 2.0;
-    const base = 300 - 12; // rays start just outside the core, not at dead centre
-
-    rays.push(
-      `<g transform="rotate(${angle.toFixed(2)} 300 300)">` +
-        `<polygon points="300,${300 - len} ${300 - half},${base} ${300 + half},${base}" fill="url(#ray)"/>` +
-        `</g>`,
-    );
-  }
-
-  return `<svg class="sun" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-  <defs>
-    <radialGradient id="bloom" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFD23F" stop-opacity=".36"/>
-      <stop offset="26%" stop-color="#FE9A00" stop-opacity=".17"/>
-      <stop offset="58%" stop-color="#FD5800" stop-opacity=".06"/>
-      <stop offset="100%" stop-color="#FB3A00" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="core" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFF6C8" stop-opacity="1"/>
-      <stop offset="22%" stop-color="#FFE500" stop-opacity=".92"/>
-      <stop offset="52%" stop-color="#FE9A00" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#FD5800" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FB3A00" stop-opacity="0"/>
-      <stop offset="55%" stop-color="#FE9A00" stop-opacity=".40"/>
-      <stop offset="88%" stop-color="#FDC800" stop-opacity=".85"/>
-      <stop offset="100%" stop-color="#FFF6C8" stop-opacity=".95"/>
-    </linearGradient>
-  </defs>
-  <circle cx="300" cy="300" r="300" fill="url(#bloom)"/>
-  <g>${rays.join('')}</g>
-  <circle cx="300" cy="300" r="86" fill="url(#core)"/>
-</svg>`;
-}
-
-/**
- * The wordmark — the real traced vector from public/wordmark.svg, inlined by
- * scripts/inline-wordmark.mjs. Not set in a typeface: the R is a sun disc with
- * three descending rays, which no font reproduces (§6.1). Aspect ratio
- * 6.7593:1, sized by height here so it can never be stretched.
- */
-function wordmark(): string {
-  return WORDMARK_SVG.replace('<svg ', '<svg class="wordmark" ');
-}
-
-function gateScreen(error: boolean, next: string): string {
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<title>SunRey</title>
-<style>
-  :root {
-    --bg-sunken: #030303;
-    --text: #F6F3ED;
-    --text-muted: #A39C90;
-    --text-faint: #7E776D;
-    --sun-300: #FFD23F;
-    --sun-500: #FE9A00;
-    --wave: linear-gradient(100deg, #FFE500 0%, #FDC800 24%, #FE9A00 55%, #FD5800 82%, #FB3A00 100%);
-    --line: rgba(246,243,237,.09);
-    color-scheme: dark;
-  }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg-sunken);
-    color: var(--text);
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-    display: flex; align-items: center; justify-content: center;
-    padding: 24px;
-    overflow-x: hidden;
-  }
-  .field {
-    position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background: radial-gradient(60% 50% at 50% 0%, rgba(254,154,0,.22) 0%, rgba(253,88,0,.06) 45%, transparent 75%);
-  }
-  .shafts {
-    position: fixed; inset: -10% -20%; pointer-events: none; z-index: 0; opacity: .5;
-    background: repeating-linear-gradient(18deg, transparent 0 118px, rgba(254,154,0,.075) 118px 119px);
-  }
-  main { position: relative; z-index: 1; width: 100%; max-width: 430px; text-align: center; }
-  /* The burst sits above the lockup, not behind it: a fixed-height box the
-     oversized SVG is centred in and allowed to overflow, then the wordmark
-     directly underneath. */
-  .mark {
-    position: relative; height: 210px; margin-bottom: 10px;
-  }
-  .sun {
-    position: absolute; left: 50%; top: 50%; width: 520px; height: 520px;
-    transform: translate(-50%, -50%); max-width: none; pointer-events: none;
-  }
-  .lockup { position: relative; line-height: 0; }
-  .wordmark { height: 44px; width: auto; }
-  @media (max-width: 460px) {
-    .mark { height: 168px; }
-    .sun { width: 420px; height: 420px; }
-    .wordmark { height: 38px; }
-  }
-  .label {
-    font-family: Jost, 'Trebuchet MS', 'Century Gothic', sans-serif;
-    font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
-    color: var(--text-faint); margin: 26px 0 14px;
-  }
-  p.intro {
-    font-size: 15px; line-height: 1.6; color: var(--text-muted);
-    max-width: 34ch; margin: 0 auto 28px;
-  }
-  form { display: flex; flex-direction: column; gap: 12px; }
-  input[type="password"] {
-    width: 100%; padding: 14px 16px; font: inherit; font-size: 15px;
-    color: var(--text); background: rgba(246,243,237,.04);
-    border: 1px solid var(--line); border-radius: 10px; text-align: center;
-    letter-spacing: .08em;
-  }
-  input[type="password"]:focus-visible,
-  button:focus-visible { outline: 2px solid var(--sun-500); outline-offset: 3px; }
-  button {
-    width: 100%; padding: 14px 16px; border: 0; border-radius: 10px;
-    background: var(--wave); color: #120800; cursor: pointer;
-    font-family: Jost, 'Trebuchet MS', sans-serif;
-    font-size: 12px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
-  }
-  button:hover { filter: brightness(1.08); }
-  .error { min-height: 20px; font-size: 13px; color: var(--sun-300); margin-top: 4px; }
-  footer { margin-top: 40px; font-size: 11px; line-height: 1.7; color: var(--text-faint); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-</style>
-</head>
-<body>
-  <div class="field"></div>
-  <div class="shafts"></div>
-  <main>
-    <div class="mark">${sunMark()}</div>
-    <div class="lockup">${wordmark()}</div>
-    <div class="label">Authorized access</div>
-    <p class="intro">This site is confidential and provided to authorized recipients only.</p>
-    <form method="POST" action="/__gate">
-      <input type="hidden" name="next" value="${escapeAttr(next)}">
-      <label class="sr" for="passphrase">Passphrase</label>
-      <input id="passphrase" name="passphrase" type="password" autocomplete="current-password"
-             autofocus required spellcheck="false" autocapitalize="off">
-      <button type="submit">Enter</button>
-      <div class="error" role="status" aria-live="polite">${error ? 'That passphrase is not recognized.' : ''}</div>
-    </form>
-    <footer>SunRey Technologies</footer>
-  </main>
-</body>
-</html>`;
-}
-
-function escapeAttr(value: string): string {
+function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
     .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
+}
+
+type LandingState = {
+  next: string;
+  gateError?: boolean;
+  registerError?: string;
+  registeredName?: string;
+};
+
+function landingPage(state: LandingState): string {
+  const values: Record<string, string> = {
+    ROBOTS: state.next === '/' ? 'index, follow' : 'noindex, nofollow',
+    WORDMARK: WORDMARK_SVG.replace('<svg ', '<svg class="wordmark" '),
+    NEXT: escapeHtml(state.next),
+    GATE_ERROR: state.gateError ? 'That access code is not recognized.' : '',
+    REGISTER_ERROR: escapeHtml(state.registerError ?? ''),
+    REGISTER_STATE: state.registeredName ? 'done' : '',
+    THANKS_TITLE: state.registeredName
+      ? `Welcome to SunRey, ${escapeHtml(state.registeredName)}.`
+      : 'Welcome to SunRey.',
+    PRIVACY_EMAIL: escapeHtml(PRIVACY_EMAIL),
+  };
+  return LANDING_TEMPLATE.replace(/\{\{([A-Z_]+)\}\}/g, (match, key: string) => values[key] ?? match);
+}
+
+function landingResponse(state: LandingState, status: number): Response {
+  return new Response(landingPage(state), {
+    status,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      Vary: 'Cookie',
+      'X-Robots-Tag': state.next === '/' ? 'index, follow' : 'noindex, nofollow',
+    },
+  });
 }
 
 /**
@@ -352,18 +235,79 @@ function safeNext(value: string | null): string {
   return value;
 }
 
-function gateResponse(error: boolean, next: string): Response {
-  return new Response(gateScreen(error, next), {
-    status: 401,
-    headers: {
-      'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'no-store',
-      'X-Robots-Tag': 'noindex, nofollow',
-    },
-  });
-}
-
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/* ---------------------------------------------------------------------------
+   Register interest — POST /__interest
+
+   Stores first name + email + the consent wording in D1. A repeat email
+   updates the row rather than failing, so nobody is told whether an address
+   is already registered. JSON for the page's own script, HTML for no-JS.
+   --------------------------------------------------------------------------- */
+
+async function handleInterest(request: Request, env: Env, url: URL): Promise<Response> {
+  const wantsJson = (request.headers.get('Accept') ?? '').includes('application/json');
+  const reply = (ok: boolean, name: string, error = '', status = ok ? 200 : 400): Response =>
+    wantsJson
+      ? new Response(JSON.stringify(ok ? { ok: true } : { ok: false, error }), {
+          status,
+          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+        })
+      : landingResponse({ next: '/', registeredName: ok ? name : undefined, registerError: error }, status);
+
+  // Refuse cross-site posts: only the entry page itself submits here.
+  const origin = request.headers.get('Origin');
+  if (origin && origin !== url.origin) return reply(false, '', 'Please register from www.sunrey.xyz.', 403);
+
+  let form: FormData;
+  try {
+    form = await request.formData();
+  } catch {
+    return reply(false, '', 'Please enter your first name and a valid email address.');
+  }
+
+  const name = String(form.get('first_name') ?? '')
+    .replace(/[\u0000-\u001f\u007f]/g, '')
+    .trim()
+    .slice(0, 60);
+  const email = String(form.get('email') ?? '').trim().toLowerCase();
+
+  // Honeypot: bots fill the hidden "company" field. Look successful, store nothing.
+  if (String(form.get('company') ?? '').trim()) return reply(true, name || 'friend');
+
+  if (!name || email.length > 254 || !EMAIL_PATTERN.test(email)) {
+    return reply(false, '', 'Please enter your first name and a valid email address.');
+  }
+  if (form.get('consent') !== 'yes') {
+    return reply(false, '', 'Please tick the box to agree to receive emails about SunRey.');
+  }
+
+  if (!env.INTEREST_DB) {
+    console.error('register-interest: INTEREST_DB binding is missing');
+    return reply(false, '', 'Registration opens shortly. Please try again in a little while.', 503);
+  }
+
+  const now = new Date().toISOString();
+  const country = (request as Request & { cf?: { country?: string } }).cf?.country ?? null;
+  try {
+    await env.INTEREST_DB.prepare(
+      `INSERT INTO registrations (email, first_name, consent_text, consented_at, country, source, created_at, updated_at)
+       VALUES (?1, ?2, ?3, ?4, ?5, 'sunrey.xyz', ?4, ?4)
+       ON CONFLICT(email) DO UPDATE SET
+         first_name = excluded.first_name,
+         consent_text = excluded.consent_text,
+         consented_at = excluded.consented_at,
+         updated_at = excluded.updated_at`,
+    )
+      .bind(email, name, CONSENT_TEXT, now, country)
+      .run();
+  } catch (error) {
+    console.error('register-interest: insert failed', error instanceof Error ? error.message : 'unknown');
+    return reply(false, '', 'We could not register you just now. Please try again shortly.', 500);
+  }
+
+  return reply(true, name);
+}
 
 export const onRequest: PagesFunctionHandler<Env> = async (context) => {
   const { request, env, next } = context;
@@ -377,7 +321,16 @@ export const onRequest: PagesFunctionHandler<Env> = async (context) => {
     });
   }
 
-  // The one unauthenticated path (§4.4).
+  // The entry page's own files: fonts, emblem, share image. Nothing else.
+  if ((request.method === 'GET' || request.method === 'HEAD') && PUBLIC_FILES.has(url.pathname)) {
+    return next();
+  }
+
+  if (url.pathname === '/__interest' && request.method === 'POST') {
+    return handleInterest(request, env, url);
+  }
+
+  // The access code (§4.4).
   if (url.pathname === '/__gate' && request.method === 'POST') {
     const form = await request.formData();
     const submitted = String(form.get('passphrase') ?? '');
@@ -398,12 +351,15 @@ export const onRequest: PagesFunctionHandler<Env> = async (context) => {
     // Cheap, and it makes online guessing far slower without a legitimate
     // visitor ever noticing (§4.4).
     await sleep(FAIL_DELAY_MS);
-    return gateResponse(true, target);
+    return landingResponse({ next: target, gateError: true }, 401);
   }
 
   if (await hasValidSession(request, env.GATE_SECRET)) {
     return next();
   }
 
-  return gateResponse(false, url.pathname + url.search);
+  // The home page is a real public page (200, indexable) so it can be shared
+  // and previewed on LinkedIn and X. Every other path stays a 401.
+  const target = url.pathname + url.search;
+  return landingResponse({ next: target }, url.pathname === '/' ? 200 : 401);
 };

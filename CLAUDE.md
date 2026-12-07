@@ -3,7 +3,18 @@
 **Repository:** `sunrey-website`
 **Deploys to:** `sunrey.xyz` / `www.sunrey.xyz`
 **Owner:** Nick — SunRey Technologies
-**Spec version:** 3.6 · December 2026
+**Spec version:** 3.7 · December 2026
+**Changes since 3.6:** owner instruction. The gate screen becomes the public entry
+page — `landing/landing.html`, inlined into `functions/landing.ts` by
+`scripts/inline-landing.mjs`. It describes SunRey at a high level, carries a
+register-interest form (first name, email, consent) that POSTs to `/__interest` and
+is stored in the D1 database `sunrey-interest` via the `INTEREST_DB` binding, and
+keeps the access-code form. `/` now answers 200 and is indexable so it can be shared;
+every other unauthenticated path is still a 401 showing the same page. The entry
+page's fonts, emblem and `og.png` are the only files served without a session
+(`PUBLIC_FILES`). This overrides §1.2's "no newsletter signup", §4.2's 401-everywhere
+and §11.8's gate layout. `/legal`'s privacy section is updated to match, and is
+still marked for counsel.
 **Changes since 3.5:** owner brand update. The warm gold ramp is replaced by the
 yellow-orange colour wave (#FFE500 → #FDC800 → #FE9A00 → #FD5800 → #FB3A00),
 sampled from the new SunRey logo files. This overrides every gold hex value in §5.1,

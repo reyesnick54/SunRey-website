@@ -1,8 +1,12 @@
 # Security
 
 The site is gated by a Cloudflare Pages Function (`functions/_middleware.ts`) that runs
-in front of every request, so an unauthenticated visitor receives the gate screen and no
-site content at all — not page HTML, not an asset, not a white paper. Access is one
+in front of every request, so an unauthenticated visitor receives the public entry page
+and no site content at all — not page HTML, not an asset, not a white paper. Three
+things pass without a session: `POST /__gate` (the access code), `POST /__interest`
+(the register-interest form, which writes first name, email and consent to the D1
+database `sunrey-interest` and is rate-limited by a second WAF rule), and the entry
+page's own five static files, listed by exact path in `PUBLIC_FILES`. Access is one
 shared passphrase, which means the strength of the whole boundary is the strength of that
 one secret: it is short, and a wordlist would reach it, which is why the Function
 compares it in constant time, delays every failed attempt by ~400ms, and why the WAF

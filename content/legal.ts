@@ -87,7 +87,8 @@ export const legal: LegalContent = {
     {
       heading: 'Privacy of this site',
       paragraphs: [
-        'This site is a static, gated information site. It does not collect personal information, does not set advertising or tracking cookies, and does not transmit visitor data to third parties. A single browser-local flag records that the access passphrase was entered, so returning visitors are not prompted repeatedly. That flag stays in the visitor’s browser and is never sent to SunRey.',
+        'This site is a gated information site. It does not set advertising or tracking cookies and does not sell visitor data. When an authorized visitor enters the access code, a signed session cookie records that the code was entered, so returning visitors are not prompted repeatedly; it holds no personal information.',
+        'The public entry page invites visitors to register interest in SunRey. Visitors who choose to register provide a first name and an email address, together with their consent to receive emails about SunRey. SunRey uses these details only to send SunRey launch updates, stores them with its hosting provider, and never sells them. Any registrant can unsubscribe or ask for their details to be deleted by replying to any SunRey email or writing to nick@sunrey.xyz.',
       ],
     },
   ],
