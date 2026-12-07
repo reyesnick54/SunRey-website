@@ -3,7 +3,15 @@
 **Repository:** `sunrey-website`
 **Deploys to:** `sunrey.xyz` / `www.sunrey.xyz`
 **Owner:** Nick — SunRey Technologies
-**Spec version:** 3.5 · November 2026
+**Spec version:** 3.6 · December 2026
+**Changes since 3.5:** owner brand update. The warm gold ramp is replaced by the
+yellow-orange colour wave (#FFE500 → #FDC800 → #FE9A00 → #FD5800 → #FB3A00),
+sampled from the new SunRey logo files. This overrides every gold hex value in §5.1,
+§6.1 and §11.8: the `--sun-*` ramp, `--line-gold`, `--glow-sun`, `--numeral-sun`, the
+wordmark R gradient and the gate starburst now carry the wave, and `--wave` /
+`--accent-wave` are new tokens. Two-tone display lines fill with the wave (silver on
+MoonRey routes). The SunRey Coin artwork is recoloured to match. MoonRey's silver
+ramp is unchanged.
 **Changes since 3.4:** the copy is rewritten out of the defensive register. §0.3
 overrides every headline, section title and line in §7–§11 that stated the product
 as a denial. Six denials survive, named there; everything else now states the

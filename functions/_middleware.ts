@@ -191,22 +191,22 @@ function sunMark(): string {
   return `<svg class="sun" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
   <defs>
     <radialGradient id="bloom" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#F0D68B" stop-opacity=".34"/>
-      <stop offset="26%" stop-color="#E3B23C" stop-opacity=".16"/>
-      <stop offset="58%" stop-color="#E3B23C" stop-opacity=".05"/>
-      <stop offset="100%" stop-color="#E3B23C" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFD23F" stop-opacity=".36"/>
+      <stop offset="26%" stop-color="#FE9A00" stop-opacity=".17"/>
+      <stop offset="58%" stop-color="#FD5800" stop-opacity=".06"/>
+      <stop offset="100%" stop-color="#FB3A00" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="core" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FDF3D8" stop-opacity="1"/>
-      <stop offset="22%" stop-color="#FBEFCF" stop-opacity=".92"/>
-      <stop offset="52%" stop-color="#E3B23C" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#E3B23C" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFF6C8" stop-opacity="1"/>
+      <stop offset="22%" stop-color="#FFE500" stop-opacity=".92"/>
+      <stop offset="52%" stop-color="#FE9A00" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#FD5800" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#E3B23C" stop-opacity="0"/>
-      <stop offset="55%" stop-color="#E3B23C" stop-opacity=".38"/>
-      <stop offset="88%" stop-color="#F0D68B" stop-opacity=".85"/>
-      <stop offset="100%" stop-color="#FDF3D8" stop-opacity=".95"/>
+      <stop offset="0%" stop-color="#FB3A00" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#FE9A00" stop-opacity=".40"/>
+      <stop offset="88%" stop-color="#FDC800" stop-opacity=".85"/>
+      <stop offset="100%" stop-color="#FFF6C8" stop-opacity=".95"/>
     </linearGradient>
   </defs>
   <circle cx="300" cy="300" r="300" fill="url(#bloom)"/>
@@ -239,8 +239,9 @@ function gateScreen(error: boolean, next: string): string {
     --text: #F6F3ED;
     --text-muted: #A39C90;
     --text-faint: #7E776D;
-    --sun-300: #F0D68B;
-    --sun-500: #E3B23C;
+    --sun-300: #FFD23F;
+    --sun-500: #FE9A00;
+    --wave: linear-gradient(100deg, #FFE500 0%, #FDC800 24%, #FE9A00 55%, #FD5800 82%, #FB3A00 100%);
     --line: rgba(246,243,237,.09);
     color-scheme: dark;
   }
@@ -257,11 +258,11 @@ function gateScreen(error: boolean, next: string): string {
   }
   .field {
     position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background: radial-gradient(60% 50% at 50% 0%, rgba(227,178,60,.20) 0%, rgba(227,178,60,.05) 45%, transparent 75%);
+    background: radial-gradient(60% 50% at 50% 0%, rgba(254,154,0,.22) 0%, rgba(253,88,0,.06) 45%, transparent 75%);
   }
   .shafts {
     position: fixed; inset: -10% -20%; pointer-events: none; z-index: 0; opacity: .5;
-    background: repeating-linear-gradient(18deg, transparent 0 118px, rgba(246,243,237,.06) 118px 119px);
+    background: repeating-linear-gradient(18deg, transparent 0 118px, rgba(254,154,0,.075) 118px 119px);
   }
   main { position: relative; z-index: 1; width: 100%; max-width: 430px; text-align: center; }
   /* The burst sits above the lockup, not behind it: a fixed-height box the
@@ -301,11 +302,11 @@ function gateScreen(error: boolean, next: string): string {
   button:focus-visible { outline: 2px solid var(--sun-500); outline-offset: 3px; }
   button {
     width: 100%; padding: 14px 16px; border: 0; border-radius: 10px;
-    background: var(--sun-500); color: #060505; cursor: pointer;
+    background: var(--wave); color: #120800; cursor: pointer;
     font-family: Jost, 'Trebuchet MS', sans-serif;
     font-size: 12px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
   }
-  button:hover { background: var(--sun-300); }
+  button:hover { filter: brightness(1.08); }
   .error { min-height: 20px; font-size: 13px; color: var(--sun-300); margin-top: 4px; }
   footer { margin-top: 40px; font-size: 11px; line-height: 1.7; color: var(--text-faint); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

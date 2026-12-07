@@ -55,7 +55,7 @@ export function Display({
       {lines.map((line, i) => (
         <span
           key={line}
-          className={cn('block', i >= firstAccent && 'text-accent-500')}
+          className={cn('block', i >= firstAccent && 'accent-wave')}
         >
           {line}
         </span>

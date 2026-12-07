@@ -19,12 +19,20 @@
   --bg-raised:     #0C0A08;   /* cards */
   --bg-sunken:     #030303;   /* footer, gate */
 
-  /* SunRey — human economy. Warm gold. Each has exactly one job. */
-  --sun-100:       #FBEFCF;   /* two-tone display: line one, when warmed off pure --text */
-  --sun-300:       #F0D68B;   /* gold prose at body/lede size */
-  --sun-500:       #E3B23C;   /* primary accent: micro labels, display, rules, icons, glow */
-  --sun-700:       #A87C1E;   /* secondary state (TESTNET pill), dim icon strokes */
-  --sun-900:       #4A360D;   /* oversized numerals, footer wordmark gradient */
+  /* SunRey — human economy. The yellow-orange colour wave (brand update,
+     December 2026), replacing the earlier warm gold. Values are sampled from the
+     new logo files; see the project brand guide. Each has exactly one job.
+     Contrast against --bg is stated. */
+  --sun-100:       #FFF1B8;   /* two-tone display: line one, when warmed off pure --text — 17.96:1 */
+  --sun-300:       #FFD23F;   /* yellow-amber prose at body/lede size — 14.10:1 */
+  --sun-500:       #FE9A00;   /* primary accent: micro labels, display, rules, icons, glow — 9.53:1 */
+  --sun-700:       #C44A00;   /* secondary state, dim icon strokes — 4.19:1 */
+  --sun-900:       #4D1800;   /* footer wordmark gradient (carries no text) */
+
+  /* The colour wave itself: yellow at the top of the sun to red-orange at the
+     base of its rays. Used for two-tone display lines, the wordmark R and
+     a few signature fills. Never for body text. */
+  --wave:          linear-gradient(100deg, #FFE500 0%, #FDC800 24%, #FE9A00 55%, #FD5800 82%, #FB3A00 100%);
 
   /* MoonRey — autonomous economy. Cool silver. Mirrors the gold ramp role for role. */
   --moon-100:      #EEF2F6;   /* MoonRey two-tone display line one */
@@ -44,7 +52,7 @@
 
   /* Lines and surfaces */
   --line:          rgba(246, 243, 237, 0.09);
-  --line-gold:     rgba(227, 178, 60, 0.28);
+  --line-gold:     rgba(254, 154, 0, 0.28);
   --line-moon:     rgba(143, 163, 184, 0.28);
   --line-accent:   var(--line-gold);   /* remapped to --line-moon on MoonRey pages */
   /* The §5.5 diagonal light rays.
@@ -65,14 +73,16 @@
      the 1.4.3 sense — so they get their own token, one step up the same ramp,
      rather than an exemption. --sun-900 keeps its other job untouched: the
      footer wordmark gradient, which carries no text. */
-  --numeral-sun:   #8A6419;   /* 3.80:1 on --bg, 3.69:1 on --bg-raised */
+  --numeral-sun:   #B85000;   /* 4.06:1 on --bg, 3.94:1 on --bg-raised */
   --numeral-moon:  #5A6B7D;   /* 3.72:1 on --bg, 3.61:1 on --bg-raised */
 
   /* Effects.
      The sun is lifted with the rays above, for the same reason: at 0.20 the
      low sun was only just clearing black. Gold-tinted pixels are still a small
      minority of any screen, which is the §5.1 restraint rule. */
-  --glow-sun:      radial-gradient(60% 50% at 50% 0%, rgba(227,178,60,0.26) 0%, rgba(227,178,60,0.08) 45%, transparent 76%);
+  --glow-sun:      radial-gradient(60% 50% at 50% 0%, rgba(254,154,0,0.26) 0%, rgba(253,88,0,0.08) 45%, transparent 76%);
+  /* Sun-side diagonal rays take a faint orange cast from the wave. */
+  --hairline-sun:  rgba(254, 154, 0, 0.075);
   --glow-moon:     radial-gradient(60% 50% at 50% 0%, rgba(143,163,184,0.20) 0%, rgba(143,163,184,0.06) 45%, transparent 74%);
 }
 
@@ -93,9 +103,10 @@
   --accent-700:      var(--sun-700);
   --accent-900:      var(--sun-900);
   --line-accent:     var(--line-gold);
-  --hairline-accent: var(--hairline);
+  --hairline-accent: var(--hairline-sun);
   --glow-accent:     var(--glow-sun);
   --accent-numeral:  var(--numeral-sun);
+  --accent-wave:     var(--wave);
 }
 
 [data-economy="moon"] {
@@ -108,6 +119,8 @@
   --hairline-accent: var(--hairline-moon);
   --glow-accent:     var(--glow-moon);
   --accent-numeral:  var(--numeral-moon);
+  /* MoonRey keeps its silver: a flat "gradient" of one colour. */
+  --accent-wave:     linear-gradient(var(--moon-500), var(--moon-500));
 }
 
 /* --------------------------------------------------------------------------
@@ -312,5 +325,30 @@
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   The colour wave on type.
+
+   The accent line of a two-tone display fills with the wave (silver on
+   MoonRey routes). The solid --accent-500 colour is set first so a browser
+   without background-clip:text still shows the line in the accent.
+   -------------------------------------------------------------------------- */
+
+.accent-wave {
+  color: var(--accent-500);
+  width: fit-content;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .accent-wave {
+    background-image: var(--accent-wave);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    padding-bottom: 0.06em;
   }
 }
