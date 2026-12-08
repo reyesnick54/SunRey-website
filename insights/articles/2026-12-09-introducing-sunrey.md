@@ -34,7 +34,7 @@ A financial system that uses AI needs boundaries as much as intelligence. SunRey
 
 ## Where we are
 
-SunRey is in development. We are building the platform step by step, and we will share the journey here on SunRey Insights: plain-English explainers on each part of the architecture, notes from the team, and milestones as they happen.
+SunRey is in development. We are building the platform step by step, and we will share the journey here on SunRey Insights: deep dives on each part of the architecture, notes from the team, and milestones as they land.
 
 ## Be among the first
 
