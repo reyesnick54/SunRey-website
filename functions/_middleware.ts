@@ -31,7 +31,9 @@ import { WORDMARK_SVG } from './wordmark';
 
 /** The subset of Cloudflare's D1 binding this Function uses. */
 interface D1Like {
-  prepare(sql: string): { bind(...values: unknown[]): { run(): Promise<unknown> } };
+  prepare(sql: string): {
+    bind(...values: unknown[]): { run(): Promise<unknown>; first<T = unknown>(): Promise<T | null> };
+  };
 }
 
 interface Env {
@@ -43,13 +45,20 @@ interface Env {
    * binding produces a polite "try again shortly", never a crash.
    */
   INTEREST_DB?: D1Like;
+  /**
+   * Resend API key (Settings → Variables and Secrets, type Secret). When set,
+   * each new registration is added to the "SunRey Founding Members" segment
+   * and fires the event that starts the welcome automation. When absent,
+   * registrations are still stored in D1 and nothing is sent.
+   */
+  RESEND_API_KEY?: string;
 }
 
 /**
  * Minimal local typing for the Pages Functions runtime.
  *
  * Declared here rather than pulled from @cloudflare/workers-types: this is the
- * only Function in the project and it uses three fields. A types-only
+ * only Function in the project and it uses four fields. A types-only
  * dependency that has to stay version-matched with the runtime is a
  * maintenance cost with nothing to show for it at this size.
  */
@@ -57,6 +66,8 @@ type PagesContext<E> = {
   request: Request;
   env: E;
   next: () => Promise<Response>;
+  /** Keeps work running after the response is returned (the Resend sync). */
+  waitUntil: (promise: Promise<unknown>) => void;
 };
 
 type PagesFunctionHandler<E> = (context: PagesContext<E>) => Promise<Response>;
@@ -173,6 +184,9 @@ async function sessionCookie(secret: string): Promise<string> {
 const PUBLIC_FILES = new Set([
   '/og.png',
   '/landing/emblem.png',
+  // Also used as images in SunRey emails, so they must load for anyone.
+  '/landing/wordmark.png',
+  '/landing/wave.png',
   '/fonts/jost-latin-variable.woff2',
   '/fonts/inter-latin-variable.woff2',
   '/fonts/jetbrains-mono-latin-variable.woff2',
@@ -245,7 +259,77 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
    is already registered. JSON for the page's own script, HTML for no-JS.
    --------------------------------------------------------------------------- */
 
-async function handleInterest(request: Request, env: Env, url: URL): Promise<Response> {
+/* ---------------------------------------------------------------------------
+   Resend sync — runs after the response is sent (waitUntil), so a slow or
+   failing Resend never delays or breaks a registration. D1 stays the record of
+   truth; synced_to_esp_at marks rows that reached Resend.
+   --------------------------------------------------------------------------- */
+
+const RESEND_API = 'https://api.resend.com';
+const RESEND_SEGMENT_ID = '67061b62-f48a-47d2-bfe1-6d82f31e0118'; // SunRey Founding Members
+const RESEND_SIGNUP_EVENT = 'sunrey.founding_member.registered';
+
+async function resend(env: Env, method: string, path: string, body?: unknown): Promise<Response> {
+  return fetch(RESEND_API + path, {
+    method,
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+}
+
+async function syncToResend(
+  env: Env,
+  email: string,
+  firstName: string,
+  country: string | null,
+  isNew: boolean,
+): Promise<void> {
+  if (!env.RESEND_API_KEY) return;
+  try {
+    const created = await resend(env, 'POST', '/contacts', {
+      email,
+      first_name: firstName,
+      unsubscribed: false,
+      segments: [{ id: RESEND_SEGMENT_ID }],
+    });
+
+    if (!created.ok) {
+      // Already a contact (for example, registered before or imported):
+      // refresh the name, honour the new consent, and make sure they're in
+      // the founding-member segment.
+      const found = await resend(env, 'GET', `/contacts/${encodeURIComponent(email)}`);
+      if (!found.ok) throw new Error(`contact lookup ${found.status} after create ${created.status}`);
+      const { id } = (await found.json()) as { id: string };
+      await resend(env, 'PATCH', `/contacts/${id}`, { first_name: firstName, unsubscribed: false });
+      await resend(env, 'POST', `/contacts/${id}/segments/${RESEND_SEGMENT_ID}`);
+    }
+
+    // Only a first registration starts the welcome email. Registering again
+    // with the same address updates the details but sends nothing new.
+    if (isNew) {
+      const sent = await resend(env, 'POST', '/events/send', {
+        event: RESEND_SIGNUP_EVENT,
+        email,
+        payload: { source: 'sunrey.xyz', country: country ?? '' },
+      });
+      if (!sent.ok) throw new Error(`event send ${sent.status}`);
+    }
+
+    await env.INTEREST_DB?.prepare('UPDATE registrations SET synced_to_esp_at = ?1 WHERE email = ?2')
+      .bind(new Date().toISOString(), email)
+      .run();
+  } catch (error) {
+    // Never log the address itself.
+    console.error('register-interest: Resend sync failed', error instanceof Error ? error.message : 'unknown');
+  }
+}
+
+async function handleInterest(
+  request: Request,
+  env: Env,
+  url: URL,
+  waitUntil: (promise: Promise<unknown>) => void,
+): Promise<Response> {
   const wantsJson = (request.headers.get('Accept') ?? '').includes('application/json');
   const reply = (ok: boolean, name: string, error = '', status = ok ? 200 : 400): Response =>
     wantsJson
@@ -289,7 +373,12 @@ async function handleInterest(request: Request, env: Env, url: URL): Promise<Res
 
   const now = new Date().toISOString();
   const country = (request as Request & { cf?: { country?: string } }).cf?.country ?? null;
+  let isNew = false;
   try {
+    const existing = await env.INTEREST_DB.prepare('SELECT 1 AS found FROM registrations WHERE email = ?1')
+      .bind(email)
+      .first<{ found: number }>();
+    isNew = !existing;
     await env.INTEREST_DB.prepare(
       `INSERT INTO registrations (email, first_name, consent_text, consented_at, country, source, created_at, updated_at)
        VALUES (?1, ?2, ?3, ?4, ?5, 'sunrey.xyz', ?4, ?4)
@@ -306,6 +395,7 @@ async function handleInterest(request: Request, env: Env, url: URL): Promise<Res
     return reply(false, '', 'We could not register you just now. Please try again shortly.', 500);
   }
 
+  waitUntil(syncToResend(env, email, name, country, isNew));
   return reply(true, name);
 }
 
@@ -327,7 +417,7 @@ export const onRequest: PagesFunctionHandler<Env> = async (context) => {
   }
 
   if (url.pathname === '/__interest' && request.method === 'POST') {
-    return handleInterest(request, env, url);
+    return handleInterest(request, env, url, (p) => context.waitUntil(p));
   }
 
   // The access code (§4.4).
