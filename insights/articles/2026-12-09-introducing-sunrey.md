@@ -1,6 +1,6 @@
 ---
 title: Introducing SunRey, a financial ecosystem for the post-AI era
-description: What SunRey is building, why now, and how one platform can put your money, your information and your own AI agent to work for you.
+description: Two shifts are rewriting finance at once. Here's what SunRey is building, why now, and how your money, your information and your own AI agent can finally work for you.
 date: 2026-12-09
 author: The SunRey team
 tag: Introduction
@@ -16,7 +16,7 @@ SunRey is being built for the world on the other side of both shifts.
 
 ## One platform, three building blocks
 
-**Your own AI agent.** SunRey's financial agents are designed to watch your financial picture, spot opportunities, explain them in plain English and prepare them for you. Their core objective, which we call Grow My Money, is to find the best permissible next step for your next dollar, within the goals, risk limits and rules you set. The agent proposes; you decide. What it may do on its own, and within what limits, is your choice, and you can revoke it at any time.
+**Your own AI agent.** SunRey's financial agents are designed to watch your financial picture, hunt down opportunities, make the case for each one and line it up for you. Their core objective, which we call Grow My Money, is to find the best permissible next step for your next dollar, within the goals, risk limits and rules you set. The agent proposes; you decide. What it may do on its own, and within what limits, is your choice, and you can revoke it at any time.
 
 **A blockchain built for the quantum age.** SunRey Chain is our own sovereign blockchain, designed with post-quantum cryptography and with identity, permissions and provenance as native concepts rather than add-ons. It is designed to settle two native digital assets: SunRey Coin for the human economy, and MoonRey Coin for the productive capacity of AI, robotics and infrastructure.
 

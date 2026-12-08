@@ -249,14 +249,14 @@ writeFileSync(
   page({
     title: 'SunRey Insights: the financial ecosystem for the post-AI era',
     description:
-      'Plain-English explainers, team notes and milestones from SunRey: AI agents, post-quantum security, digital assets and the post-AI economy.',
+      'Dispatches from SunRey on where money, AI and quantum computing collide: agents that work the night shift for you, post-quantum security, digital assets and life in the post-AI economy.',
     path: '/',
     ogImage: '/og/default.png',
     type: 'website',
     body: `<section class="hero">
   <p class="eyebrow">SunRey Insights</p>
   <h1>Notes from the <em>post-AI economy.</em></h1>
-  <p>Plain-English explainers on what SunRey is building: AI agents that work for you, a blockchain built for the quantum age, and a private vault for your digital life.</p>
+  <p>Dispatches from where money, AI and quantum computing collide. What we&rsquo;re building, why it matters, and a few strong opinions along the way: AI agents that work the night shift for you, a blockchain designed for the quantum age, and a vault that keeps your digital life yours.</p>
 </section>
 <ul class="list">
 ${cards}
