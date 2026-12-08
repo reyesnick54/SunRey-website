@@ -52,6 +52,8 @@ interface Env {
    * registrations are still stored in D1 and nothing is sent.
    */
   RESEND_API_KEY?: string;
+  /** Cloudflare Pages' static-asset fetcher (always present on Pages). */
+  ASSETS: { fetch(request: Request): Promise<Response> };
 }
 
 /**
@@ -409,9 +411,64 @@ async function handleInterest(
   return reply(true, name);
 }
 
+/* ---------------------------------------------------------------------------
+   insights.sunrey.xyz — the public article site (CLAUDE.md v3.8).
+
+   The same Pages project answers for insights.sunrey.xyz. On that host, and
+   only there, requests are served from out/_insights/ (built by
+   scripts/build-insights.mjs) with no access code. Nothing else in out/ is
+   reachable from that host: any path is mapped inside /_insights/, and a
+   miss returns the insights 404 page, never the gated site's.
+   --------------------------------------------------------------------------- */
+
+const INSIGHTS_HOST = 'insights.sunrey.xyz';
+/** Files the insights pages share with the entry page; already public on www. */
+const INSIGHTS_SHARED = ['/fonts/', '/landing/'];
+
+async function serveInsights(request: Request, env: Env, url: URL): Promise<Response> {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
+  }
+  const path = url.pathname;
+  const asset = (p: string) => env.ASSETS.fetch(new Request(new URL(p, url.origin), { method: request.method }));
+  const notFound = async () => {
+    const page = await asset('/_insights/404.html');
+    return new Response(page.body, {
+      status: 404,
+      headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+    });
+  };
+
+  if (path.includes('..') || path.includes('//') || path.startsWith('/_insights')) return notFound();
+
+  if (INSIGHTS_SHARED.some((prefix) => path.startsWith(prefix))) {
+    const shared = await asset(path);
+    return shared.ok ? shared : notFound();
+  }
+
+  // Directory-style URLs end in "/", like the rest of the site.
+  const last = path.split('/').pop() ?? '';
+  if (!path.endsWith('/') && !last.includes('.')) {
+    return Response.redirect(`${url.origin}${path}/${url.search}`, 301);
+  }
+
+  const response = await asset(`/_insights${path}`);
+  // A redirect from the asset server would expose the internal folder name;
+  // anything that isn't a straight hit is a 404 here.
+  if (response.status !== 200) return notFound();
+
+  const headers = new Headers(response.headers);
+  headers.set('X-Robots-Tag', 'index, follow');
+  return new Response(response.body, { status: 200, headers });
+}
+
 export const onRequest: PagesFunctionHandler<Env> = async (context) => {
   const { request, env, next } = context;
   const url = new URL(request.url);
+
+  if (url.hostname === INSIGHTS_HOST) {
+    return serveInsights(request, env, url);
+  }
 
   if (!env.GATE_PASSWORD || !env.GATE_SECRET) {
     // Fail closed. A missing secret must never mean "let everyone in".

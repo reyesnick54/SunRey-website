@@ -3,7 +3,16 @@
 **Repository:** `sunrey-website`
 **Deploys to:** `sunrey.xyz` / `www.sunrey.xyz`
 **Owner:** Nick — SunRey Technologies
-**Spec version:** 3.7 · December 2026
+**Spec version:** 3.8 · December 2026
+**Changes since 3.7:** owner instruction. A public article site, SunRey Insights,
+is served at `insights.sunrey.xyz` from this same Pages project. Articles are
+Markdown in `insights/articles/` (share images in `insights/og/`), built by
+`scripts/build-insights.mjs` into `public/_insights/` as plain HTML that shares no
+code with the gated site. `functions/_middleware.ts` answers that host from
+`/_insights/` only (plus `/fonts/` and `/landing/`), with no access code; every
+other path there is a 404. Articles are public, so `check:claims` scans them with
+the full §2.2 rule set. The main nav gains a ninth item, Insights, linking out to
+the article site; `npm run verify` confirms it fits at every width.
 **Changes since 3.6:** owner instruction. The gate screen becomes the public entry
 page — `landing/landing.html`, inlined into `functions/landing.ts` by
 `scripts/inline-landing.mjs`. It describes SunRey at a high level, carries a

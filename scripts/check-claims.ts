@@ -30,6 +30,9 @@ import {
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CONTENT_DIR = join(ROOT, 'content');
+// Public articles for insights.sunrey.xyz (v3.8). Anyone can read these, so
+// they get the full rule set, same as content/.
+const INSIGHTS_DIR = join(ROOT, 'insights', 'articles');
 const EXTENSIONS = ['.ts', '.tsx', '.md', '.mdx'];
 
 type Span = { start: number; end: number };
@@ -164,6 +167,11 @@ function main(): void {
   let files: string[];
   try {
     files = walk(CONTENT_DIR);
+    try {
+      files.push(...walk(INSIGHTS_DIR));
+    } catch {
+      // No articles yet.
+    }
   } catch {
     console.error(`check:claims — content directory not found at ${CONTENT_DIR}`);
     process.exit(2);

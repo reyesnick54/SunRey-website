@@ -234,3 +234,17 @@ This site is one of four SunRey properties and shares nothing with the other
 three. In particular its gate is not their gate: `dashboard.sunrey.xyz` reads
 durable state and needs per-person, revocable access control from day one. Never
 reuse this passphrase, this cookie, or this Function anywhere else.
+
+
+## SunRey Insights (insights.sunrey.xyz)
+
+Public articles, served by this project on the `insights.sunrey.xyz` custom
+domain with no access code.
+
+To publish an article:
+
+1. Add `insights/articles/YYYY-MM-DD-slug.md` with front matter
+   (`title`, `description`, `date`, `author`, `tag`) and a Markdown body.
+2. Optionally add a 1200×630 share image at `insights/og/slug.png`.
+3. Commit and push to `main`. The build checks the article against the claims
+   rules, then it is live at `https://insights.sunrey.xyz/slug/` in about two minutes.

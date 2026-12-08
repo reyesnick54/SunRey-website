@@ -13,7 +13,14 @@ export type Route = {
   href: string;
 };
 
-/** The eight centred header links. `/` is the wordmark, not a nav item. */
+/** Public article site (v3.8). Lives on its own host, outside the gate. */
+export const INSIGHTS_URL = 'https://insights.sunrey.xyz/';
+
+/**
+ * The centred header links. `/` is the wordmark, not a nav item.
+ * Insights (v3.8) is the ninth: it leaves the gated site for the public
+ * article host, so it is never "active".
+ */
 export const NAV: readonly Route[] = [
   { label: 'Blockchain', href: '/blockchain' },
   { label: 'SunRey Coin', href: '/sunrey-coin' },
@@ -23,6 +30,7 @@ export const NAV: readonly Route[] = [
   { label: 'Access', href: '/access' },
   { label: 'Vault', href: '/vault' },
   { label: 'White Papers', href: '/white-papers' },
+  { label: 'Insights', href: INSIGHTS_URL },
 ];
 
 export const HOME: Route = { label: 'SunRey', href: '/' };
@@ -49,7 +57,10 @@ export const FOOTER_COLUMNS: readonly { heading: string; links: readonly Route[]
   },
   {
     heading: 'Documents',
-    links: [{ label: 'White Papers', href: '/white-papers' }],
+    links: [
+      { label: 'White Papers', href: '/white-papers' },
+      { label: 'Insights', href: INSIGHTS_URL },
+    ],
   },
   {
     heading: 'Company',

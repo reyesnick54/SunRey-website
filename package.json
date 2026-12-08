@@ -8,11 +8,12 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "npm run check:claims && next build",
+    "build": "npm run check:claims && npm run insights && next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check:claims": "tsx scripts/check-claims.ts",
+    "insights": "node scripts/build-insights.mjs",
     "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
@@ -33,6 +34,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^15.5.25",
+    "marked": "^15.0.12",
     "playwright": "^1.63.0",
     "postcss": "^8.5.28",
     "tailwindcss": "^4.3.3",
