@@ -266,7 +266,8 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
    --------------------------------------------------------------------------- */
 
 const RESEND_API = 'https://api.resend.com';
-const RESEND_SEGMENT_ID = '67061b62-f48a-47d2-bfe1-6d82f31e0118'; // SunRey Founding Members
+const RESEND_SEGMENT_ID = '67061b62-f48a-47d2-bfe1-6d82f31e0118'; // SunRey Founding Members (also the weekly-update audience)
+const RESEND_IMPORTED_SEGMENT_ID = 'ce5b57d3-fcbc-4dd3-a116-9d63ff350922'; // SunRey Imported Contacts (invitations only)
 const RESEND_SIGNUP_EVENT = 'sunrey.founding_member.registered';
 
 async function resend(env: Env, method: string, path: string, body?: unknown): Promise<Response> {
@@ -293,16 +294,25 @@ async function syncToResend(
       segments: [{ id: RESEND_SEGMENT_ID }],
     });
 
-    if (!created.ok) {
+    let contactId: string;
+    if (created.ok) {
+      contactId = ((await created.json()) as { id: string }).id;
+    } else {
       // Already a contact (for example, registered before or imported):
       // refresh the name, honour the new consent, and make sure they're in
       // the founding-member segment.
       const found = await resend(env, 'GET', `/contacts/${encodeURIComponent(email)}`);
       if (!found.ok) throw new Error(`contact lookup ${found.status} after create ${created.status}`);
       const { id } = (await found.json()) as { id: string };
+      contactId = id;
       await resend(env, 'PATCH', `/contacts/${id}`, { first_name: firstName, unsubscribed: false });
       await resend(env, 'POST', `/contacts/${id}/segments/${RESEND_SEGMENT_ID}`);
     }
+
+    // An imported contact who registers is now a founding member: take them
+    // off the invitation list so they never get another "please register"
+    // email. A 404 (they were never imported) is expected and ignored.
+    await resend(env, 'DELETE', `/contacts/${contactId}/segments/${RESEND_IMPORTED_SEGMENT_ID}`);
 
     // Only a first registration starts the welcome email. Registering again
     // with the same address updates the details but sends nothing new.
