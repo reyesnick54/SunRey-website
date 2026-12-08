@@ -179,6 +179,16 @@ const articles = existsSync(SRC)
 
 copyFileSync(join(ROOT, 'public', 'og.png'), join(OUT, 'og', 'default.png'));
 
+// Social graphics: insights/media/*.png are served at /media/<name>.png so the
+// scheduling tool (Buffer) can fetch them by public URL.
+const MEDIA_SRC = join(ROOT, 'insights', 'media');
+if (existsSync(MEDIA_SRC)) {
+  mkdirSync(join(OUT, 'media'), { recursive: true });
+  for (const f of readdirSync(MEDIA_SRC)) {
+    if (/\.(png|jpe?g|webp)$/i.test(f)) copyFileSync(join(MEDIA_SRC, f), join(OUT, 'media', f));
+  }
+}
+
 for (const a of articles) {
   const og = join(OG_SRC, `${a.slug}.png`);
   const ogPath = existsSync(og) ? `/og/${a.slug}.png` : '/og/default.png';
